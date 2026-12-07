@@ -1,5 +1,6 @@
 package com.wolfdrache.murderknifes;
 
+import com.wolfdrache.helper.Helper;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -10,7 +11,7 @@ class ItemHelper {
         ItemStack item = new ItemStack(material);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.displayName(MessageHelper.createComponent(" "));
+            meta.displayName(Helper.createComponent(" "));
             item.setItemMeta(meta);
         }
         return item;
@@ -21,9 +22,9 @@ class ItemHelper {
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
             if (next) {
-                meta.displayName(MessageHelper.createComponent("§aNexte Seite"));
+                meta.displayName(Helper.createComponent("§aNexte Seite"));
             } else {
-                meta.displayName(MessageHelper.createComponent("§aVorherige Seite"));
+                meta.displayName(Helper.createComponent("§aVorherige Seite"));
             }
             item.setItemMeta(meta);
         }

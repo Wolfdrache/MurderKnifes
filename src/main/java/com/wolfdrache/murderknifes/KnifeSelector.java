@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.wolfdrache.helper.Helper;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -67,7 +68,7 @@ class KnifeSelector implements Listener {
     }
 
     private void open(Player player, int page) {
-        Inventory gui = Bukkit.createInventory(null, 54, MessageHelper.createComponent("§cMesser Auswahl: " + (page + 1)));
+        Inventory gui = Bukkit.createInventory(null, 54, Helper.createComponent("§cMesser Auswahl: " + (page + 1)));
         for (int i = 0; i < gui.getSize(); i++) {
             if (!freeSlots.contains(i)) {
                 gui.setItem(i, ItemHelper.createFillerItem(Material.RED_STAINED_GLASS_PANE));
@@ -92,11 +93,11 @@ class KnifeSelector implements Listener {
             ItemStack item = knifeManager.createKnifeItem(knife);
             List<Component> lore = new ArrayList<>();
             if (knifePlayer.favoriteKnifes.contains(knife)) {
-                lore.add(MessageHelper.createComponent("§aFavorit"));
+                lore.add(Helper.createComponent("§aFavorit"));
             } else if (knifePlayer.boughtKnifes.contains(knife) || player.hasPermission(allKnifesPermission)) {
-                lore.add(MessageHelper.createComponent("§eGekauft"));
+                lore.add(Helper.createComponent("§eGekauft"));
             } else {
-                lore.add(MessageHelper.createComponent("§cPreis: §6" + knife.price + " Coins"));
+                lore.add(Helper.createComponent("§cPreis: §6" + knife.price() + " Coins"));
             }
             ItemMeta meta = item.getItemMeta();
             meta.lore(lore);

@@ -11,8 +11,8 @@ class CoinManager {
     }
 
     public boolean tryBuyKnife(Player player, Knife clickedKnife) {
-        if (coinService.hasEnoughCoins(player, clickedKnife.price)) {
-            return coinService.spentCoins(player, clickedKnife.price);
+        if (coinService.hasEnoughCoins(player, clickedKnife.price())) {
+            return coinService.spentCoins(player, clickedKnife.price());
         }
         return false;
     }

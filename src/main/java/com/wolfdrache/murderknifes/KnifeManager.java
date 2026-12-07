@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.wolfdrache.helper.Helper;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.OfflinePlayer;
@@ -60,10 +61,10 @@ class KnifeManager {
     }
 
     public ItemStack createKnifeItem(Knife knife) {
-        ItemStack item = new ItemStack(knife.material);
+        ItemStack item = new ItemStack(knife.material());
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.displayName(MessageHelper.createComponent(knife.name));
+            meta.displayName(Helper.createComponent(knife.name()));
             meta.getPersistentDataContainer().set(knifeKey, PersistentDataType.BYTE, (byte) 1);
             if (meta instanceof Damageable) {
                 meta.setUnbreakable(true);
