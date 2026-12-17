@@ -11,8 +11,6 @@ import com.wolfdrache.murderknifes.api.MurderKnifesAPI;
 
 public class MurderKnifes extends JavaPlugin implements MurderKnifesAPI {
 
-    private CoinService coinService;
-
     private CoinManager coinManager;
     private FileManager fileManager;
     private KnifeManager knifeManager;
@@ -22,12 +20,10 @@ public class MurderKnifes extends JavaPlugin implements MurderKnifesAPI {
     @Override
     public void onEnable(){
 
-        coinService = setupService(CoinService.class);
-
         getServer().getServicesManager().register(MurderKnifesAPI.class, this, this, ServicePriority.Normal);
 
         fileManager = new FileManager(this);
-        coinManager = new CoinManager(coinService);
+        coinManager = new CoinManager();
         knifeManager = new KnifeManager(fileManager); 
 
         knifeSelector = new KnifeSelector(knifeManager, coinManager); 
@@ -41,17 +37,6 @@ public class MurderKnifes extends JavaPlugin implements MurderKnifesAPI {
     @Override
     public void onDisable(){
         getLogger().info("MurderKnifes has been disabled!");
-    }
-
-    private <T> T setupService(Class<T> serviceClass) {
-        RegisteredServiceProvider<T> rsp =
-                getServer().getServicesManager().getRegistration(serviceClass);
-
-        if (rsp == null) {
-            return null;
-        }
-
-        return rsp.getProvider();
     }
 
     @Override 
