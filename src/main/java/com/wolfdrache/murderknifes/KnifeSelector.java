@@ -93,7 +93,7 @@ class KnifeSelector implements Listener {
             ItemStack item = knifeManager.createKnifeItem(knife);
             List<Component> lore = new ArrayList<>();
             if (knifePlayer.favoriteKnifes.contains(knife)) {
-                lore.add(Helper.createComponent("§aFavorit"));
+                lore.add(Helper.createComponent("§6⭐"));
             } else if (knifePlayer.boughtKnifes.contains(knife) || player.hasPermission(allKnifesPermission)) {
                 lore.add(Helper.createComponent("§eGekauft"));
             } else {

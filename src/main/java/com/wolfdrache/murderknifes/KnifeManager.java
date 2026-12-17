@@ -71,7 +71,7 @@ class KnifeManager {
             }
             item.setItemMeta(meta);
         }
-        return item;
+        return Helper.hideAttributes(item);
     }
 
     public boolean isCustomKnife(ItemStack item) {
